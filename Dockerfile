@@ -3,17 +3,17 @@ RUN apk add --no-cache build-base clang curl curl-dev linux-headers ncurses-dev 
 ENV CC=clang CXX=clang++
 # Alpine's GCC 15.2 crashes compiling rTorrent's command_system.cc.
 WORKDIR /build
-RUN curl -fL -o libtorrent.tar.gz https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/libtorrent-0.16.32.tar.gz \
-    && curl -fL -o rtorrent.tar.gz https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/rtorrent-0.16.32.tar.gz \
-    && echo '61600ffd7c05f78c9e08bef5b977a043ca6695b430f46fb91c4de73f885d9b06  libtorrent.tar.gz' | sha256sum -c - \
-    && echo '9e974d3580efa29294d8351bb8bd7c6aada84820e056affdd907114c2924bc55  rtorrent.tar.gz' | sha256sum -c - \
+RUN curl -fL -o libtorrent.tar.gz https://github.com/rakshasa/rtorrent/releases/download/v0.16.33/libtorrent-0.16.33.tar.gz \
+    && curl -fL -o rtorrent.tar.gz https://github.com/rakshasa/rtorrent/releases/download/v0.16.33/rtorrent-0.16.33.tar.gz \
+    && echo 'b3a48c4aab26ac92c612fe296d70f30a6d805ff8c9f6757bfe4e63fbbd5ed1d5  libtorrent.tar.gz' | sha256sum -c - \
+    && echo '2ca0b3472d9de1d1f562787f2242a8803c3e767c37fc675919bbdfa0acd82b24  rtorrent.tar.gz' | sha256sum -c - \
     && tar -xzf libtorrent.tar.gz \
     && tar -xzf rtorrent.tar.gz \
-    && cd libtorrent-0.16.32 \
+    && cd libtorrent-0.16.33 \
     && ./configure \
     && make -j "$(nproc)" \
     && make install-strip \
-    && cd ../rtorrent-0.16.32 \
+    && cd ../rtorrent-0.16.33 \
     && ./configure --with-xmlrpc-tinyxml2 \
     && make -j "$(nproc)" \
     && make install-strip
